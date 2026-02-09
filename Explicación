@@ -1,0 +1,23 @@
+Le agregué la función del clic para que los números ya aparezcan en la pantalla, porque si no, solo era un dibujo bonito.
+
+Apunte 1: Interfaz y lógica de botones con Flet. Por fin quedó el esqueleto de la calculadora.
+La idea fue armar algo que se parezca a la de iOS (oscura, con botones naranjas y grises).
+Aquí explico cómo organicé el código para que no sea un desastre de leer.
+La "pantalla" (Variable result)Primero definí result. 
+Es un simple texto que empieza en "0". Lo puse fuera de los botones para que todos puedan mandarle información ahí.2.
+Estilo de los botones (Clases personalizadas)Para no repetir el código de color y tamaño en cada botón, usé clases. 
+Básicamente hice tres tipos:
+  DigitButton: Los grises oscuros (para los números).
+  ActionButton: Los naranjas (para +, -, etc.).
+  ExtraActionButton: Los grises claritos (para limpiar la pantalla o porcentajes).
+3. ¡El evento on_click!Aquí está el truco para que haga algo. 
+    Creé una función llamada button_clicked dentro de main.Pythondef button_clicked(e):
+    Si hay un "0", lo quitamos para poner el nuevo número
+    if result.value == "0":
+        result.value = e.control.content
+    else:
+        result.value += e.control.content
+    page.update() # IMPORTANTE: Sin esto Flet no refresca la pantalla
+4. Armando el rompecabezas (Filas y Columnas)Metí todo dentro de un ft.
+  Container negro con bordes redondeados. La estructura es:Una Columna principal que va de arriba a abajo.
+    Filas (ft.Row) para cada línea de botones.A cada botón le pasé el parámetro on_click=button_clicked.
